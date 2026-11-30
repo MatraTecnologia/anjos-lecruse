@@ -18,6 +18,8 @@ const gillius = localFont({
 });
 
 export const metadata: Metadata = {
+  // URL pública do site (prévia do link no WhatsApp/redes). Definida no build: SITE_URL.
+  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
   title: "Anjos & Le Creuset | Ganhe uma caneca Le Creuset",
   description:
     "Nova parceria Anjos & Le Creuset: na compra de um colchão da linha Diamante ou de um sofá Anjos, você ganha uma caneca Le Creuset.",

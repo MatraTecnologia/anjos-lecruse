@@ -15,6 +15,9 @@ FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+# Domínio público da LP (ex.: https://parceria.anjos.com.br). No Easypanel: Build Args > SITE_URL.
+ARG SITE_URL=http://localhost:3000
+ENV SITE_URL=$SITE_URL
 RUN npm run build
 
 # 3) Runtime enxuto
