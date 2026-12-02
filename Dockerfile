@@ -18,6 +18,12 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # Domínio público da LP (ex.: https://parceria.anjos.com.br). No Easypanel: Build Args > SITE_URL.
 ARG SITE_URL=http://localhost:3000
 ENV SITE_URL=$SITE_URL
+# Google Ads (gtag.js) — embutido no JS no build. No Easypanel: Build Args > NEXT_PUBLIC_GOOGLE_ADS_ID.
+ARG NEXT_PUBLIC_GOOGLE_ADS_ID=AW-529378621
+ENV NEXT_PUBLIC_GOOGLE_ADS_ID=$NEXT_PUBLIC_GOOGLE_ADS_ID
+# Rótulo da conversão "visita" (parte depois da barra em send_to: 'AW-.../RÓTULO').
+ARG NEXT_PUBLIC_GOOGLE_ADS_VISIT_LABEL=
+ENV NEXT_PUBLIC_GOOGLE_ADS_VISIT_LABEL=$NEXT_PUBLIC_GOOGLE_ADS_VISIT_LABEL
 RUN npm run build
 
 # 3) Runtime enxuto

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bodoni_Moda } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+import GoogleAds from "./components/GoogleAds";
 
 const bodoni = Bodoni_Moda({
   variable: "--font-bodoni",
@@ -38,7 +39,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${bodoni.variable} ${gillius.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <GoogleAds />
+      </body>
     </html>
   );
 }
